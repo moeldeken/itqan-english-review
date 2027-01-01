@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3A1F47">
+<title>إتقان | تدريب اللغة الإنجليزية</title>
+<style>
+@font-face{font-family:'Poppins';src:url('fonts/Poppins-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Poppins';src:url('fonts/Poppins-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Poppins';src:url('fonts/Poppins-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'PlexArabic';src:url('fonts/IBMPlexSansArabic-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'PlexArabic';src:url('fonts/IBMPlexSansArabic-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'PlexArabic';src:url('fonts/IBMPlexSansArabic-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+
+:root{
+  --purple:#854A99; --deep:#3A1F47; --deep2:#2A1634;
+  --gold:#C9A24B; --gold-soft:#F3E3BC;
+  --ink:#241C2B; --muted:#6F6478;
+  --card:#FFFFFF; --line:#EADFF0;
+  --ok:#1E7F5C; --ok-bg:#E4F5EE; --bad:#B03A48; --bad-bg:#FCE9EC;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'PlexArabic',system-ui,sans-serif;
+  color:var(--ink);
+  background:radial-gradient(120% 60% at 50% 0%,#6B3A80 0%,#4A2559 45%,#2A1634 100%) fixed;
+  min-height:100vh;
+  padding:calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));
+  display:flex;justify-content:center;
+}
+.wrap{width:100%;max-width:520px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 6px 14px}
+.brand .logo{background:#fff;border-radius:14px;padding:6px 10px;display:grid;place-items:center;box-shadow:0 6px 18px rgba(20,8,28,.25)}
+.brand img{height:30px;width:auto;display:block}
+.brand span{color:#EADFF0;font-size:12.5px;font-weight:600;letter-spacing:.2px;line-height:1.5}
+.card{background:var(--card);border-radius:26px;padding:22px 20px;box-shadow:0 18px 50px rgba(20,8,28,.35);border:1px solid rgba(255,255,255,.6)}
+.pill{display:inline-block;background:var(--gold-soft);color:#7A5A12;border:1px solid #E8D29A;
+  font-weight:700;font-size:13px;padding:7px 16px;border-radius:999px;margin-bottom:14px}
+h1{font-size:26px;line-height:1.35;margin:0 0 6px;font-weight:700;color:var(--deep)}
+.sub{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+.meta{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 20px;padding:0}
+.meta li{background:#F7F1FA;border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.meta b{display:block;font-size:20px;color:var(--purple);font-weight:700}
+.meta span{font-size:11.5px;color:var(--muted)}
+.btn{width:100%;border:0;border-radius:18px;padding:16px 18px;font-family:inherit;font-size:17px;font-weight:700;
+  cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:linear-gradient(180deg,#9557AB,#7B4190);color:#fff;box-shadow:0 10px 22px rgba(122,58,140,.35)}
+.btn.ghost{background:#F4EDF7;color:var(--deep);border:1px solid var(--line);margin-top:10px}
+.switch{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--muted);font-family:inherit;font-size:13.5px;
+  font-weight:600;padding:8px 16px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
+
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.counter{font-size:13px;color:var(--muted);font-weight:600}
+.tag{font-size:11.5px;font-weight:700;color:var(--purple);background:#F3E8F8;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.bar{height:8px;border-radius:99px;background:#F0E6F5;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),#E0BC6E);transition:width .25s ease}
+.passage{background:#FBF7FD;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.passage h4{margin:0 0 8px;font-size:12.5px;color:var(--purple);font-weight:700;letter-spacing:.2px}
+.passage p{margin:0;direction:ltr;text-align:left;font-family:'Poppins',sans-serif;font-size:14px;line-height:1.75;color:#3B3340}
+.qimg{text-align:center;margin:0 0 14px}
+.qimg img{max-width:78%;max-height:190px;border-radius:14px;border:1px solid var(--line);background:#fff}
+.qtext{direction:ltr;text-align:left;font-family:'Poppins',sans-serif;font-size:19px;line-height:1.55;font-weight:600;
+  color:var(--deep);margin:0 0 18px}
+.qtext .blank{display:inline-block;min-width:52px;border-bottom:2px solid var(--purple)}
+.options{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;direction:ltr;
+  font-family:'Poppins',sans-serif;font-size:16px;font-weight:500;color:#2B2432;
+  background:#fff;border:1.6px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;
+  transition:border-color .15s,background .15s,transform .1s}
+.opt:active{transform:scale(.99)}
+.opt .key{flex:0 0 26px;height:26px;border-radius:9px;background:#F3E8F8;color:var(--purple);
+  display:grid;place-items:center;font-size:13px;font-weight:700;font-family:'Poppins',sans-serif}
+.opt[data-state="correct"]{background:var(--ok-bg);border-color:#9BD3BE}
+.opt[data-state="correct"] .key{background:var(--ok);color:#fff}
+.opt[data-state="wrong"]{background:var(--bad-bg);border-color:#EBA9B2}
+.opt[data-state="wrong"] .key{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default;opacity:1}
+.feedback{margin-top:16px;border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.7;font-weight:600}
+.feedback.ok{background:var(--ok-bg);color:#14624A;border:1px solid #A9D8C6}
+.feedback.bad{background:var(--bad-bg);color:#8C2C39;border:1px solid #EFB9C1}
+.feedback b{direction:ltr;display:inline-block;font-family:'Poppins',sans-serif}
+#next{margin-top:16px}
+
+.score{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:8px 0 4px;direction:rtl}
+.score b{font-family:'Poppins',sans-serif;font-size:54px;line-height:1;color:var(--purple)}
+.score span{font-family:'Poppins',sans-serif;font-size:22px;color:var(--muted)}
+.msg{text-align:center;color:var(--muted);font-size:15px;margin:6px 0 18px}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:700;color:var(--purple);font-size:14.5px;list-style:none;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--purple);border-bottom:2px solid var(--purple);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::before{transform:rotate(-135deg)}
+.review{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.review li{background:#FBF7FD;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px}
+.review .q{direction:ltr;text-align:left;font-family:'Poppins',sans-serif;font-size:13px;color:#3B3340;margin-bottom:6px}
+.review .a{direction:ltr;text-align:left;font-family:'Poppins',sans-serif;color:var(--ok);font-weight:600}
+.review .a.no{color:var(--bad)}
+footer{text-align:center;color:rgba(255,255,255,.55);font-size:11.5px;padding:16px 0 4px;letter-spacing:.3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="logo"><img src="img/logo.png" alt="إتقان التربية"></div>
+    <span>مدارس إتقان التربية<br>اللغة الإنجليزية · الفصل الدراسي الأول ١٤٤٨هـ</span>
+  </div>
+
+  <section class="card" id="start">
+    <div class="pill" id="gradePill">الصف الرابع الابتدائي</div>
+    <h1>تدريب اللغة الإنجليزية</h1>
+    <p class="sub">أسئلة الفصل الدراسي الأول، بنفس ترتيب وشكل ورقة المادة.</p>
+    <ul class="meta">
+      <li><b>٢٠</b><span>سؤالًا</span></li>
+      <li><b>٤٠</b><span>درجة</span></li>
+      <li><b>٤</b><span>مهارات</span></li>
+    </ul>
+    <button class="btn primary" id="begin">ابدأ التدريب</button>
+    <div class="switch">
+      <button class="chip" data-g="4">الصف الرابع</button>
+      <button class="chip" data-g="5">الصف الخامس</button>
+    </div>
+  </section>
+
+  <section class="card" id="quiz" hidden>
+    <div class="toprow">
+      <span class="counter" id="counter">السؤال ١ من ٢٠</span>
+      <span class="tag" id="skill">المفردات</span>
+    </div>
+    <div class="bar"><i id="barfill"></i></div>
+    <div class="passage" id="passage" hidden><h4>اقرأ القطعة</h4><p id="passageText"></p></div>
+    <div class="qimg" id="qimg" hidden><img id="qimgEl" alt=""></div>
+    <p class="qtext" id="qtext"></p>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback" hidden></div>
+    <button class="btn primary" id="next" hidden>التالي</button>
+  </section>
+
+  <section class="card" id="result" hidden>
+    <div class="pill" id="gradePill2">الصف الرابع الابتدائي</div>
+    <h1 style="text-align:center;margin-bottom:2px">خلصت التدريب</h1>
+    <div class="score"><b id="scoreNum">٠</b><span id="scoreOf">من ٢٠</span></div>
+    <p class="msg" id="scoreMsg"></p>
+    <button class="btn primary" id="retry">أعد المحاولة</button>
+    <button class="btn ghost" id="home">تغيير الصف</button>
+    <details><summary>راجع الإجابات</summary><ol class="review" id="review"></ol></details>
+  </section>
+
+  <footer>مدارس إتقان التربية · itqanattarbiah.com</footer>
+</div>
+
+<script>
+const DATA = {"4": [{"q": "Match: satellite", "passage": null, "img": null, "skill": "Vocabulary", "skillAr": "المفردات", "opts": ["This person travels and works in space.", "It is a big ball of rock and we see it in the sky at night.", "It carries people into space and then comes back down to Earth.", "This machine in space sends pictures and signals to Earth."], "a": 3}, {"q": "Match: astronaut", "passage": null, "img": null, "skill": "Vocabulary", "skillAr": "المفردات", "opts": ["A person who helps sick people.", "This machine in space sends pictures and signals to Earth.", "This person travels and works in space.", "It is tall and long. It flies up into space very fast."], "a": 2}, {"q": "Match: rocket", "passage": null, "img": null, "skill": "Vocabulary", "skillAr": "المفردات", "opts": ["We can see it in the sky at night.", "It is tall and long. It flies up into space very fast.", "This person travels and works in space.", "This machine in space sends pictures and signals to Earth."], "a": 1}, {"q": "Match: the moon", "passage": null, "img": null, "skill": "Vocabulary", "skillAr": "المفردات", "opts": ["We can see it in the sky at night.", "This machine in space sends pictures and signals to Earth.", "A person who helps sick people.", "It is tall and long. It flies up into space very fast."], "a": 0}, {"q": "Why are you reading a map?", "passage": null, "img": null, "skill": "Vocabulary", "skillAr": "المفردات", "opts": ["Because the theater is on the right.", "Because I’m lost.", "A person who helps sick people.", "This person travels and works in space."], "a": 1}, {"q": "Why are we turning right?", "passage": null, "img": null, "skill": "Vocabulary", "skillAr": "المفردات", "opts": ["Because the theater is behind us.", "Because the theater is on the left.", "Because the theater is on the right.", "Because we already passed the theater."], "a": 2}, {"q": "Yesterday, I ______ my homework.", "passage": null, "img": null, "skill": "Grammar", "skillAr": "القواعد", "opts": ["did", "do", "doing", "done"], "a": 0}, {"q": "______ milk is in the bottle?", "passage": null, "img": null, "skill": "Grammar", "skillAr": "القواعد", "opts": ["How many", "How much", "How often", "how"], "a": 1}, {"q": "My dad ______ a new car last week.", "passage": null, "img": null, "skill": "Grammar", "skillAr": "القواعد", "opts": ["buy", "is buying", "bought", "are buying"], "a": 2}, {"q": "She ______ to school every day.", "passage": null, "img": null, "skill": "Grammar", "skillAr": "القواعد", "opts": ["goes", "go", "going", "went"], "a": 0}, {"q": "They ______ football now.", "passage": null, "img": null, "skill": "Grammar", "skillAr": "القواعد", "opts": ["plays", "are playing", "played", "run"], "a": 1}, {"q": "True or false: The class went to the city zoo today.", "passage": "Today was amazing! We went to the city zoo with our class. I saw lions, elephants, giraffes, and even a red panda! My favorite part was watching the monkeys swing from tree to tree. We ate lunch near the peacock garden and took lots of pictures. I want to visit again with my family. What a fun day!", "img": null, "skill": "Reading Comprehension", "skillAr": "فهم المقروء", "opts": ["True", "False"], "a": 0}, {"q": "True or false: The writer didn’t take any pictures at the zoo.", "passage": "Today was amazing! We went to the city zoo with our class. I saw lions, elephants, giraffes, and even a red panda! My favorite part was watching the monkeys swing from tree to tree. We ate lunch near the peacock garden and took lots of pictures. I want to visit again with my family. What a fun day!", "img": null, "skill": "Reading Comprehension", "skillAr": "فهم المقروء", "opts": ["True", "False"], "a": 1}, {"q": "The writer saw lions, elephants, and giraffes at ______.", "passage": "Today was amazing! We went to the city zoo with our class. I saw lions, elephants, giraffes, and even a red panda! My favorite part was watching the monkeys swing from tree to tree. We ate lunch near the peacock garden and took lots of pictures. I want to visit again with my family. What a fun day!", "img": null, "skill": "Reading Comprehension", "skillAr": "فهم المقروء", "opts": ["the zoo", "home", "hospital", "his room"], "a": 0}, {"q": "The writer wants to visit the zoo again with ______.", "passage": "Today was amazing! We went to the city zoo with our class. I saw lions, elephants, giraffes, and even a red panda! My favorite part was watching the monkeys swing from tree to tree. We ate lunch near the peacock garden and took lots of pictures. I want to visit again with my family. What a fun day!", "img": null, "skill": "Reading Comprehension", "skillAr": "فهم المقروء", "opts": ["teacher", "the family", "firemen", "police officer"], "a": 1}, {"q": "Choose the correct word or phrase for the picture.", "passage": null, "img": "img/g4-q16.png", "skill": "Orthography", "skillAr": "الإملاء", "opts": ["traffic lights", "go straight", "win", "kick"], "a": 1}, {"q": "Choose the correct word for the picture.", "passage": null, "img": "img/g4-q17.png", "skill": "Orthography", "skillAr": "الإملاء", "opts": ["sneakers", "win", "jacket", "kick"], "a": 2}, {"q": "Choose the correct word or phrase for the picture.", "passage": null, "img": "img/g4-q18.png", "skill": "Orthography", "skillAr": "الإملاء", "opts": ["traffic lights", "win", "jacket", "go straight"], "a": 0}, {"q": "Choose the correct word for the picture.", "passage": null, "img": "img/g4-q19.png", "skill": "Orthography", "skillAr": "الإملاء", "opts": ["win", "jacket", "kick", "sneakers"], "a": 3}, {"q": "Choose the correct word for the picture.", "passage": null, "img": "img/g4-q20.png", "skill": "Orthography", "skillAr": "الإملاء", "opts": ["win", "kick", "go straight", "sneakers"], "a": 1}], "5": [{"q": "Match: Hammer", "passage": null, "img": null, "skill": "Vocabulary", "skillAr": "المفردات", "opts": ["To write a letter.", "It is a sharp piece of metal.", "To hit nails.", "There are lots of fish here."], "a": 2}, {"q": "Match: Fossil fuels", "passage": null, "img": null, "skill": "Vocabulary", "skillAr": "المفردات", "opts": ["The energy we use to make machines work.", "Materials we can burn to make electricity, like coal and oil.", "It is a sharp piece of metal.", "To write a letter."], "a": 1}, {"q": "Match: Pool", "passage": null, "img": null, "skill": "Vocabulary", "skillAr": "المفردات", "opts": ["It is a sharp piece of metal.", "The energy we use to make machines work.", "To write a letter.", "Penguins swim in this."], "a": 3}, {"q": "Match: Nail", "passage": null, "img": null, "skill": "Vocabulary", "skillAr": "المفردات", "opts": ["It is a sharp piece of metal.", "To hit nails.", "Materials we can burn to make electricity, like coal and oil.", "To write a letter."], "a": 0}, {"q": "Match: Electricity", "passage": null, "img": null, "skill": "Vocabulary", "skillAr": "المفردات", "opts": ["Penguins swim in this.", "The energy we use to make machines work.", "To write a letter.", "Materials we can burn to make electricity, like coal and oil."], "a": 1}, {"q": "She ______ breakfast every morning.", "passage": null, "img": null, "skill": "Grammar", "skillAr": "القواعد", "opts": ["eats", "is eating", "ate", "will eat"], "a": 0}, {"q": "They ______ football now.", "passage": null, "img": null, "skill": "Grammar", "skillAr": "القواعد", "opts": ["play", "are playing", "played", "will play"], "a": 1}, {"q": "______ you speak English?", "passage": null, "img": null, "skill": "Grammar", "skillAr": "القواعد", "opts": ["Do", "Does", "Are", "Is"], "a": 0}, {"q": "What do you ______ at the club?", "passage": null, "img": null, "skill": "Grammar", "skillAr": "القواعد", "opts": ["never", "do", "usually", "doing"], "a": 1}, {"q": "I ______ clean my room this evening.", "passage": null, "img": null, "skill": "Grammar", "skillAr": "القواعد", "opts": ["is", "are", "am going to", "were"], "a": 2}, {"q": "The class is ______ adopt a tiger next month.", "passage": null, "img": null, "skill": "Grammar", "skillAr": "القواعد", "opts": ["might not", "won’t", "can’t", "going to"], "a": 3}, {"q": "True or false: Dolphins can swim very fast.", "passage": "Dolphins are smart and friendly sea animals. They live in groups and swim together in the ocean. Dolphins eat fish, and they use sounds to talk to each other. Many people like watching dolphins because they can jump high and swim very fast. Today, dolphins are in danger because the water in some seas is polluted. People are trying to protect them by keeping the oceans clean.", "img": null, "skill": "Reading Comprehension", "skillAr": "فهم المقروء", "opts": ["True", "False"], "a": 0}, {"q": "True or false: Dolphins eat plants and vegetables.", "passage": "Dolphins are smart and friendly sea animals. They live in groups and swim together in the ocean. Dolphins eat fish, and they use sounds to talk to each other. Many people like watching dolphins because they can jump high and swim very fast. Today, dolphins are in danger because the water in some seas is polluted. People are trying to protect them by keeping the oceans clean.", "img": null, "skill": "Reading Comprehension", "skillAr": "فهم المقروء", "opts": ["True", "False"], "a": 1}, {"q": "Dolphins live in the ______.", "passage": "Dolphins are smart and friendly sea animals. They live in groups and swim together in the ocean. Dolphins eat fish, and they use sounds to talk to each other. Many people like watching dolphins because they can jump high and swim very fast. Today, dolphins are in danger because the water in some seas is polluted. People are trying to protect them by keeping the oceans clean.", "img": null, "skill": "Reading Comprehension", "skillAr": "فهم المقروء", "opts": ["forest", "desert", "ocean", "mountains"], "a": 2}, {"q": "Dolphins use ______ to talk to each other.", "passage": "Dolphins are smart and friendly sea animals. They live in groups and swim together in the ocean. Dolphins eat fish, and they use sounds to talk to each other. Many people like watching dolphins because they can jump high and swim very fast. Today, dolphins are in danger because the water in some seas is polluted. People are trying to protect them by keeping the oceans clean.", "img": null, "skill": "Reading Comprehension", "skillAr": "فهم المقروء", "opts": ["lights", "sounds", "colors", "signs"], "a": 1}, {"q": "Choose the correct word for the picture.", "passage": null, "img": "img/g5-q16.png", "skill": "Orthography", "skillAr": "الإملاء", "opts": ["bake", "vacuum", "mop", "dust"], "a": 2}, {"q": "Choose the correct word for the picture.", "passage": null, "img": "img/g5-q17.png", "skill": "Orthography", "skillAr": "الإملاء", "opts": ["bake", "mow", "spill", "vacuum"], "a": 0}, {"q": "Choose the correct word for the picture.", "passage": null, "img": "img/g5-q18.png", "skill": "Orthography", "skillAr": "الإملاء", "opts": ["mow", "mop", "bake", "vacuum"], "a": 3}, {"q": "Choose the correct word for the picture.", "passage": null, "img": "img/g5-q19.png", "skill": "Orthography", "skillAr": "الإملاء", "opts": ["mow", "spill", "dust", "bake"], "a": 1}, {"q": "Choose the correct word for the picture.", "passage": null, "img": "img/g5-q20.png", "skill": "Orthography", "skillAr": "الإملاء", "opts": ["vacuum", "dust", "mow", "mop"], "a": 2}]};
+const GRADE_NAME = {4: 'الصف الرابع الابتدائي', 5: 'الصف الخامس الابتدائي'};
+const AR = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const $ = id => document.getElementById(id);
+
+let grade = 4, items = [], at = 0, score = 0, answers = [], locked = false;
+
+function setGrade(g) {
+  grade = (g === 5) ? 5 : 4;
+  items = DATA[grade];
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(Number(c.dataset.g) === grade)));
+  $('gradePill').textContent = GRADE_NAME[grade];
+  $('gradePill2').textContent = GRADE_NAME[grade];
+  $('scoreOf').textContent = 'من ' + AR(items.length);
+}
+
+function show(section) {
+  ['start', 'quiz', 'result'].forEach(id => { $(id).hidden = (id !== section); });
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function start() {
+  at = 0; score = 0; answers = [];
+  show('quiz');
+  render();
+}
+
+function render() {
+  const it = items[at];
+  locked = false;
+  $('counter').textContent = 'السؤال ' + AR(at + 1) + ' من ' + AR(items.length);
+  $('skill').textContent = it.skillAr || '';
+  $('barfill').style.width = ((at) / items.length * 100) + '%';
+
+  const psg = $('passage');
+  if (it.passage) { psg.hidden = false; $('passageText').textContent = it.passage; }
+  else psg.hidden = true;
+
+  const im = $('qimg');
+  if (it.img) { im.hidden = false; $('qimgEl').src = it.img; }
+  else im.hidden = true;
+
+  $('qtext').textContent = it.q;
+
+  const box = $('options');
+  box.replaceChildren();
+  const keys = ['A', 'B', 'C', 'D'];
+  it.opts.forEach((text, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt'; b.type = 'button';
+    const k = document.createElement('span');
+    k.className = 'key'; k.textContent = keys[i] || String(i + 1);
+    const t = document.createElement('span');
+    t.textContent = text;
+    b.append(k, t);
+    b.addEventListener('click', () => pick(i, b));
+    box.append(b);
+  });
+
+  const fb = $('feedback');
+  fb.hidden = true; fb.className = 'feedback'; fb.textContent = '';
+  $('next').hidden = true;
+  $('next').textContent = (at + 1 === items.length) ? 'اعرض النتيجة' : 'التالي';
+}
+
+function pick(i, btn) {
+  if (locked) return;
+  locked = true;
+  const it = items[at];
+  const buttons = [...$('options').children];
+  buttons.forEach(b => b.disabled = true);
+  buttons[it.a].dataset.state = 'correct';
+
+  const right = i === it.a;
+  if (right) { score++; } else { btn.dataset.state = 'wrong'; }
+  answers.push({q: it.q, given: it.opts[i], correct: it.opts[it.a], right});
+
+  const fb = $('feedback');
+  fb.hidden = false;
+  fb.className = 'feedback ' + (right ? 'ok' : 'bad');
+  if (right) {
+    fb.textContent = 'أحسنت! إجابة صحيحة.';
+  } else {
+    fb.replaceChildren(document.createTextNode('الإجابة الصحيحة: '));
+    const b = document.createElement('b'); b.textContent = it.opts[it.a];
+    fb.append(b);
+  }
+  $('next').hidden = false;
+  $('barfill').style.width = ((at + 1) / items.length * 100) + '%';
+}
+
+function next() {
+  at++;
+  if (at >= items.length) return finish();
+  render();
+}
+
+function finish() {
+  $('scoreNum').textContent = AR(score);
+  const pct = score / items.length;
+  let msg = 'محاولة جيدة — كرر التدريب حتى تثبت المهارات.';
+  if (pct === 1) msg = 'ممتاز! كل الإجابات صحيحة.';
+  else if (pct >= 0.8) msg = 'ممتاز! مستواك عالٍ، راجع الأسئلة التي أخطأت فيها.';
+  else if (pct >= 0.6) msg = 'جيد — راجع الأخطاء ثم أعد المحاولة.';
+  $('scoreMsg').textContent = msg;
+
+  const rev = $('review');
+  rev.replaceChildren();
+  answers.forEach((a, i) => {
+    const li = document.createElement('li');
+    const q = document.createElement('div'); q.className = 'q';
+    q.textContent = (i + 1) + '. ' + a.q;
+    const ans = document.createElement('div'); ans.className = 'a' + (a.right ? '' : ' no');
+    ans.textContent = (a.right ? '✓ ' : '✗ ') + a.correct + (a.right ? '' : '  —  اخترت: ' + a.given);
+    li.append(q, ans); rev.append(li);
+  });
+  show('result');
+}
+
+$('begin').addEventListener('click', start);
+$('next').addEventListener('click', next);
+$('retry').addEventListener('click', start);
+$('home').addEventListener('click', () => show('start'));
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => setGrade(Number(c.dataset.g))));
+
+window.__app = {start, pick, next, finish, setGrade, jump: n => { at = n; show('quiz'); render(); }};
+
+const q = new URLSearchParams(location.search).get('g');
+setGrade(q === '5' ? 5 : 4);
+</script>
+</body>
+</html>
